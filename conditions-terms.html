@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BATIMENT SOLUTIONS | Mentions légales</title>
+  <meta name="description"
+    content="Consultez vos comptes de copropriété à Fontenay-sous-Bois 24h/24 et 7j/7 : AG, extrait, budget, dépenses, factures, contrats..." />
+  <meta name="keywords"
+    content="Syndic de copropriété, syndic en ligne, extranet, copropriété, Fontenay-sous-Bois, BATIMENT SOLUTIONS" />
+  <meta name="viewport" content="width=device-width">
+  <meta name="geo.placename" content="Fontenay-sous-Bois, Île-de-France, France" />
+
+  <link rel="icon" type="image/png" href="images/icones/favicon.png" />
+  <link rel="stylesheet" href="css/pretty-checkbox.min.css" type="text/css" media="screen">
+  <link rel="stylesheet" href="css/front4b14.css?ver=1754567588" type="text/css" media="all" />
+</head>
+
+<body>
+  
+<div class="vh100 pt3 pb3 bgGrey1">
+  <div class="h100 mentions bgfff">
+    <div>
+      <h1 class="pb3">Mentions légales <span class="pl1 blue3">www.votresite.com</span></h1>
+      <hr>
+      <div class="mt3">
+        <h2 class="fw500">Éditeur du site</h2>
+        <div class="mb3">
+          <ul>
+            <li>Ce site est édité par la société <strong>BATIMENT SOLUTIONS</strong>.</li>
+            <li>Numéro de SIREN : 820 612 562</li>
+            <li>Adresse : 38 BOULEVARD DE VINCENNES, 94120 FONTENAY-SOUS-BOIS</li>
+            <li>Forme juridique : SAS au capital de 1 000 €</li>
+            <li>Représentant légal : Mickael BENHAMOU</li>
+            <li>Téléphone : (à compléter)</li>
+            <li>Email : devis@batimentsolutions.com</li>
+          </ul>
+        </div>
+
+        <h2 class="fw500 cyan4">Hébergement</h2>
+        <div class="mb3">
+          <ul>
+            <li>Le site est hébergé par la société O2switch.</li>
+            <li>SAS au capital de 100 000 €</li>
+            <li>SIRET : 510 909 807 00024 - RCS Clermont-Ferrand</li>
+            <li>Opérateur Télécom déclaré ARCEP - Propriétaire de son réseau AS50474</li>
+            <li>222-224 Boulevard Gustave Flaubert</li>
+            <li>63000 Clermont-Ferrand</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="result"></div>
+
+<script src="js/jquery.min.js"></script>
+<script src="js/openbar.js"></script>
+
+<script>
+  function getDimensions() {
+    return {
+      width: window.innerWidth,
+      height: window.innerHeight
+    };
+  }
+
+  function sendDimensions(width, height) {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "store_dim.html", true);
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState == 4 && xhr.status == 200) {
+        location.reload();
+      }
+    };
+    xhr.send("width=" + width + "&height=" + height);
+  }
+
+  function init() {
+    const storedWidth = localStorage.getItem('screenWidth');
+    const storedHeight = localStorage.getItem('screenHeight');
+
+    if (storedWidth && storedHeight) {
+      if (!sessionStorage.getItem('dimensionsSent')) {
+        sendDimensions(storedWidth, storedHeight);
+        sessionStorage.setItem('dimensionsSent', 'true');
+      }
+    } else {
+      const dimensions = getDimensions();
+      localStorage.setItem('screenWidth', dimensions.width);
+      localStorage.setItem('screenHeight', dimensions.height);
+      sendDimensions(dimensions.width, dimensions.height);
+      sessionStorage.setItem('dimensionsSent', 'true');
+    }
+  }
+
+  window.onload = init;
+</script>
+
+</body>
+</html>
